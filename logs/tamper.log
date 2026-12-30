@@ -1,0 +1,15 @@
+README.md: OK
+REPORT.md: OK
+INDEX.md: OK
+harness.py: FAILED
+verify_upstream.sh: OK
+ci-evidence.md: OK
+.github/workflows/evidence.yml: OK
+.github/workflows/verify.yml: OK
+.github/workflows/tamper.yml: OK
+logs/harness.log: OK
+logs/clean-copy.log: OK
+logs/clean-copy-check.log: OK
+logs/upstream-pin.log: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+TAMPER DETECTED

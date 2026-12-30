@@ -1,0 +1,37 @@
+PASS quorum_below got=False want=False
+PASS quorum_at got=True want=True
+PASS quorum_above got=True want=True
+PASS quorum_zero_threshold_invalid got=False want=False
+PASS majority_1 got=1 want=1
+PASS majority_2 got=2 want=2
+PASS majority_3 got=2 want=2
+PASS majority_4 got=3 want=3
+PASS majority_5 got=3 want=3
+PASS claim_id_start_0_to_1 got=1 want=1
+PASS claim_id_1_to_2 got=2 want=2
+PASS claim_id_41_to_42 got=42 want=42
+PASS state_missing got='missing' want='missing'
+PASS state_waiting_quorum got='waiting_quorum' want='waiting_quorum'
+PASS state_success_destroyed got='destroyed' want='destroyed'
+PASS state_failure_retryable got='retryable' want='retryable'
+PASS reward_split_even got=(25, 0) want=(25, 0)
+PASS reward_split_remainder got=(33, 1) want=(33, 1)
+PASS reward_split_one got=(7, 0) want=(7, 0)
+PASS reward_split_zero_signers got=(0, 50) want=(0, 50)
+PASS net_locked_simple got=120 want=120
+PASS net_locked_fully_claimed got=0 want=0
+PASS net_locked_none got=0 want=0
+PASS amount_at_min got=True want=True
+PASS amount_below_min got=False want=False
+PASS amount_zero_invalid got=False want=False
+PASS amount_above_min got=True want=True
+PASS expiry_before got=False want=False
+PASS expiry_at got=False want=False
+PASS expiry_after got=True want=True
+PASS expiry_none got=False want=False
+PASS replay_after_destroy_missing got='missing' want='missing'
+PASS quorum_exact_majority_5 got=True want=True
+PASS quorum_below_majority_5 got=False want=False
+cases=34 passed=34 failed=0
+results_sha256=e18230a849e8c2b1bb42558c9b1bdb7e465889a1bc11f80556686da130b6d878
+HARNESS OK
