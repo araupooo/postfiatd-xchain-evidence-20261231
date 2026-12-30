@@ -1,0 +1,21 @@
+name: verify-evidence
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify
+        run: |
+          if [ ! -f MANIFEST.sha256 ]; then echo "no manifest yet, skipping"; exit 0; fi
+          python3 harness.py > /tmp/harness.log
+          cmp /tmp/harness.log logs/harness.log && echo "HARNESS LOG BYTE-IDENTICAL"
+          sha256sum -c MANIFEST.sha256
+          bash verify_upstream.sh
+      - name: Tamper abort check
+        run: |
+          if [ ! -f MANIFEST.sha256 ]; then echo "no manifest yet, skipping"; exit 0; fi
+          echo "# tamper" >> harness.py
+          if sha256sum -c MANIFEST.sha256; then echo "TAMPER NOT DETECTED"; exit 1; else echo "TAMPER DETECTED AS EXPECTED"; fi
