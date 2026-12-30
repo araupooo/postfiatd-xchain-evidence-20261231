@@ -1,0 +1,12 @@
+name: tamper-abort-expected-failure
+on:
+  workflow_dispatch:
+jobs:
+  tamper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tamper then manifest check (expected to fail)
+        run: |
+          echo "# tamper" >> harness.py
+          sha256sum -c MANIFEST.sha256
